@@ -41,14 +41,15 @@
 
 ## 3. 解答
 
-* \[\[answer ex1|answer-ex1\]\] -- ex1 解答
-* \[\[answer ex2|answer-ex2\]\] -- ex2 解答
-* \[\[answer ex3|answer-ex3\]\] -- ex3 解答
-* \[\[answer ex4|answer-ex4\]\] -- ex4 解答
-* \[\[answer ex5.1|answer-ex5.1\]\] -- ex5-1 解答
-* \[\[answer ex5.2|ex5.2\]\] -- 復習問題5-2 バイオインフォマティクス基本ツール（解答併記）
-* \[\[answer ex6|answer-ex6\]\] -- ex6 解答
-* \[\[answer ex7|answer-ex7\]\] -- ex7 解答
+* \[\[answer ex1|answer-ex1\]\] -- 復習問題1 解答
+* \[\[answer ex2|answer-ex2\]\] -- 復習問題2 解答
+* \[\[answer ex3|answer-ex3\]\] -- 復習問題3 解答
+* \[\[answer ex4|answer-ex4\]\] -- 復習問題4 解答
+* \[\[answer ex5.1|answer-ex5.1\]\] -- 復習問題5-1 解答
+* \[\[answer ex5.2|ex5.2\]\] -- 復習問題5-2 問題・解答併記
+* \[\[answer ex5.3|answer-ex5.3\]\] -- 復習問題5-3 解答
+* \[\[answer ex6|answer-ex6\]\] -- 復習問題6 解答
+* \[\[answer ex7|answer-ex7\]\] -- 復習問題7 解答
 * \[\[answer case1|answer case1\]\] -- 実践演習1 解答
 * \[\[answer case2|answer case2\]\] -- 実践演習2 解答
 
