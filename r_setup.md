@@ -10,12 +10,13 @@
 *(※すでに R がインストール済みの場合は、次の「2. CRAN パッケージのインストール」へお進みください)*
 
 > **⚠️ 【重要】Windows 11 をお使いの方へ**
-> R は Step 1 で導入した Ubuntu（WSL2）の中ではなく、**普段使っている Windows 側の通常のアプリケーションとして** インストールしてください（グラフの画面表示やマウス操作を行うため）。
+> 
+> R は Step 1 で導入した Ubuntu（WSL2）の中ではなく、**普段使っている Windows 側の通常のアプリケーションとして** インストールしてください。
 
 ### インストール手順（Windows / macOS 共通）
 
 1. **R 公式サイト（CRAN）** にアクセスします。
-   - 👉 [The Comprehensive R Archive Network (CRAN)](https://cran.r-project.org/)
+   - [The Comprehensive R Archive Network (CRAN)](https://cran.r-project.org/)
 2. ページ上部の **「Download R for macOS」** または **「Download R for Windows」** をクリックします。
    - **macOS の場合：** お使いのMacに合わせてインストーラ（`.pkg`）をダウンロードします。
      * M1 / M2 / M3 / M4 チップ搭載Mac：`R-4.x.x-arm64.pkg`
