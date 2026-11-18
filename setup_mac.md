@@ -2,7 +2,7 @@
 
 本ページでは、macOS で UNIXコマンドを実行するための土台を準備し（Step 1）、解析ソフトウェアを一括導入する（Step 2）手順を説明します。
 
-> **💡 はじめに：macOS での解析環境と本コースの位置づけ**
+> ** はじめに：macOS での解析環境と本コースの位置づけ**
 > 
 > macOS はもともと UNIX 系の OS（Darwin）をベースとしているため、標準搭載の「ターミナル.app」から基本的な UNIX コマンドを使用できます。ただし、初期状態ではバイオインフォマティクス専用の解析ソフトは入っていないため、開発ツールとパッケージ管理システム（Homebrew）を導入する必要があります。
 >
@@ -17,7 +17,7 @@
 
 まずは以下の図解PDFマニュアルを開き、手順に従って「ターミナル.app」の起動と、ソフトウェア管理ツール（Homebrew）のインストールを行ってください。
 
-* 📥 **[UNIX環境の構築（macOS編）PDFマニュアルを開く](https://github.com/nibb-unix/gitc202702-unix/blob/main/documents/setup_mac.pdf)**
+* **[UNIX環境の構築（macOS編）PDFマニュアルを開く](https://github.com/nibb-unix/gitc202702-unix/blob/main/documents/setup_mac.pdf)**
 
 > ※PDF内の「Installation successful!」の画面まで確認できたら、次の Step 2 へ進んでください。
 
