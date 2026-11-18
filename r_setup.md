@@ -1,4 +1,4 @@
-# Step 3: R および事前パッケージのセットアップ
+# Step 3：R および事前パッケージのセットアップ
 
 本ページでは、講義（「R入門」「統計学入門」など）で使用する統計解析ソフトウェア **「R」** のインストールと、事前に必要な追加パッケージ（**`coop`** および **`gplots`**）の導入手順を説明します。
 
@@ -15,15 +15,15 @@
 ### インストール手順（Windows / macOS 共通）
 
 1. **R 公式サイト（CRAN）** にアクセスします。
-   * 👉 [The Comprehensive R Archive Network (CRAN)](https://cran.r-project.org/)
+   - 👉 [The Comprehensive R Archive Network (CRAN)](https://cran.r-project.org/)
 2. ページ上部の **「Download R for macOS」** または **「Download R for Windows」** をクリックします。
-   * **macOS の場合：** お使いのMacに合わせてインストーラ（`.pkg`）をダウンロードします。
+   - **macOS の場合：** お使いのMacに合わせてインストーラ（`.pkg`）をダウンロードします。
      * M1 / M2 / M3 / M4 チップ搭載Mac：`R-4.x.x-arm64.pkg`
      * Intel チップ搭載Mac：`R-4.x.x-x86_64.pkg`
-   * **Windows の場合：** 「base」＞「Download R-4.x.x for Windows」の順にクリックし、インストーラ（`.exe`）をダウンロードします。
+   - **Windows の場合：** 「base」＞「Download R-4.x.x for Windows」の順にクリックし、インストーラ（`.exe`）をダウンロードします。
 3. ダウンロードしたインストーラをダブルクリックし、画面の指示に従ってインストールを完了させます（すべて初期設定のまま「次へ / 続ける」で問題ありません）。
 
-* **参考資料：** Rの基本操作については、予習テキスト [R入門（予習用）PDF](https://github.com/nibb-unix/gitc202702-unix/blob/main/documents/r_pre.pdf) もあわせてご参照ください。
+- **参考資料：** Rの基本操作については、予習テキスト [R入門（予習用）PDF](https://github.com/nibb-unix/gitc202702-unix/blob/main/documents/r_pre.pdf) もあわせてご参照ください。
 
 ---
 
@@ -85,7 +85,7 @@ library(coop)
 library(gplots)
 ```
 
-* `Error in library(...) : there is no package called ‘...’` のような **エラーが表示されなければインストール成功** です！
+* `Error in library(...) : there is no package called ‘...’` のような **エラーが表示されなければインストール成功** です！  
   *(※`library(gplots)` を実行した際に `Attaching package: ‘gplots’` などの案内メッセージが表示されることがありますが、これは正常な動作ですので問題ありません)*
 
 ---
@@ -96,10 +96,10 @@ library(gplots)
   1. インターネットに接続されているかご確認ください。
   2. プランBで別のミラーサイト（例：`Japan (Tokyo) [https]` など）を選び直してから、再度 `install.packages(...)` を実行してみてください。
 * **【Windowsの方へ】講義中に R からサンプルデータを開く際のヒント**
-  Windows版 R では、メニューバーの **「ファイル」** ＞ **「ディレクトリの変更...」** をクリックし、デスクトップ上の **`gitc`** ショートカット（Step 2 で作成）を辿ることで、演習データのあるフォルダへ簡単に移動できます。
+  Windows版 R では、メニューバーの **「ファイル」** ＞ **「ディレクトリの変更...」** をクリックし、デスクトップに作成する **`gitc`** ショートカット（**[[Step 4：サンプルデータの準備（ダウンロードと配置）|dataset]]** で作成）を辿ることで、演習データのあるフォルダへ簡単に移動できます。
 
 ---
 
-**▶ 事前準備完了！次のステップへ:**
-これで Step 1 〜 Step 3 の事前セットアップはすべて完了です！  
-コース当日までに、**[[宿題（予習課題）|homework]]** に取り組んだ上でトレーニングコースにご参加ください。
+**▶ 次のステップへ:**  
+これで Step 1 〜 Step 3 の環境・ソフトウェア準備は完了です！  
+続いて、開催直前に公開される **[[Step 4：サンプルデータの準備（ダウンロードと配置）|dataset]]** へお進みください（公開前は先に **[[宿題（予習課題）|homework]]** に取り組むことができます）。
