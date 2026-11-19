@@ -1,28 +1,27 @@
-# 【参考】自動インストールがうまくいかない場合（macOS 手動インストール手順）
+# 【参考】自動インストールがうまくいかない場合（macOS）
 
 自動セットアップスクリプト（`setup_mac.sh`）の実行途中でエラーが発生した場合や、最後のセルフチェックで `[NG]` が表示された場合は、このページの手順で不足しているソフトウェアを個別に導入できます。
 
 **最初からすべての手順をやり直す必要はありません。** セルフチェックで `[NG]` になった項目に対応する手順だけを実行してください。すでに正常に利用できるソフトウェアを再インストールする必要はありません。
 
-> **⚠️ 注意**
-> 以下の手順はすべて、macOS（macOS 13 Ventura 以降）の **「ターミナル.app」** で実行してください。
+> **⚠️ 注意（対象環境）**  
+> 以下の手順はすべて、**Apple Silicon 搭載 Mac（M1 / M2 / M3 / M4 / M5 チップ等）かつ macOS Sequoia (15) 以降** の **「ターミナル.app」** を対象としています。macOS Sonoma (14) 以前および Intel Mac は Homebrew 公式仕様によりサポート対象外です。
 
 ---
 
-## 1. 最初に CPU アーキテクチャと Homebrew の場所を確認する
+## 1. 最初に CPU アーキテクチャと macOS バージョンを確認する
 
-macOS では、搭載されている CPU の種類によって Homebrew のインストール先ディレクトリが異なります。まず、次のコマンドを実行してください。
+お使いのターミナルが正しい環境（Apple Silicon ネイティブかつ macOS Sequoia 15 以降）で動作しているか確認するため、次の2つのコマンドを実行してください。
 
 ```bash
 uname -m
+sw_vers -productVersion
 ```
 
-表示結果は次のいずれかです。
-
-| 表示結果 | Mac の種類 | Homebrew の標準インストール先 |
+| 確認項目 | 正常な表示結果（サポート対象） | 対象外・要確認となる表示結果 |
 | :--- | :--- | :--- |
-| `arm64` | Apple Silicon Mac（M1 / M2 / M3 / M4 搭載機） | `/opt/homebrew` |
-| `x86_64` | Intel Mac（Intel プロセッサ搭載機） | `/usr/local` |
+| `uname -m` | **`arm64`**（Apple Silicon） | `x86_64`（Intel Mac は対象外。Apple Silicon Mac で `x86_64` と出る場合は「7. よくあるエラーと対処」の Rosetta 2 解除を確認） |
+| `sw_vers -productVersion` | **`15.0` 以上**（Sequoia 15 / Tahoe 26 等） | `14.x` 以前（「システム設定」から macOS Sequoia 15 以降へアップデートしてください） |
 
 ---
 
@@ -35,8 +34,8 @@ xcode-select -p
 brew --version
 ```
 
-- `xcode-select -p` で `/Library/Developer/CommandLineTools` 等のパスが表示され、`brew --version` で `Homebrew 4.x.x`（または `5.x.x`）のようにバージョンが表示されれば、土台は正常です。
-- **`zsh: command not found: brew`** と表示される場合は、Apple Silicon Mac で PATH が通っていない可能性があります。次のコマンドを実行してから再度 `brew --version` をお試しください（詳しくは「5. PATH（コマンドへの道筋）の設定」も参照してください）。
+- `xcode-select -p` で `/Library/Developer/CommandLineTools` 等のパスが表示され、`brew --version` でバージョンが表示されれば、土台は正常です。
+- **`zsh: command not found: brew`** と表示される場合は、Homebrew の PATH が通っていない可能性があります。次のコマンドを実行してから再度 `brew --version` をお試しください（詳しくは「5. PATH（コマンドへの道筋）の設定」も参照してください）。
 
 ```bash
 eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -74,15 +73,14 @@ brew update
 
 セルフチェックで `Pythonライブラリ (numpy, HTSeq)` が `[NG]` の場合に実施します。
 
-> **⚠️ Python ライブラリに関する重要な注意（PEP 668）**
-> 
+> **⚠️ Python ライブラリに関する重要な注意（PEP 668）**  
 > 現在の Homebrew の Python 環境では、システム管理領域への直接インストール（`pip install ...`）が安全のために制限されています。**`pip3 install --break-system-packages` は実行しないでください。** Homebrew が管理する Python 環境と競合するおそれがあります。
 
 代わりに、ホームディレクトリ直下に専用の仮想環境（`~/.gitc_venv`）を作成して安全に導入します。以下のコマンドを上から順に実行してください。
 
 ```bash
 # 1. Homebrew 版の python3 で専用仮想環境（~/.gitc_venv）を作成
-"$(brew --prefix)/bin/python3" -m venv "$HOME/.gitc_venv"
+/opt/homebrew/bin/python3 -m venv "$HOME/.gitc_venv"
 
 # 2. 仮想環境内の pip を更新し、numpy と HTSeq をインストール
 "$HOME/.gitc_venv/bin/pip" install --upgrade pip
@@ -104,12 +102,10 @@ ln -sfn "$HOME/.gitc_venv/bin/htseq-count" "$HOME/bin/htseq-count"
 ```bash
 touch "$HOME/.zprofile"
 
-# Apple Silicon Mac (/opt/homebrew) の場合のみ Homebrew の PATH を追記
-if [ -x "/opt/homebrew/bin/brew" ]; then
-    BREW_LINE='eval "$(/opt/homebrew/bin/brew shellenv)"'
-    if ! grep -Fqx "$BREW_LINE" "$HOME/.zprofile"; then
-        printf '\n%s\n' "$BREW_LINE" >> "$HOME/.zprofile"
-    fi
+# Homebrew (/opt/homebrew) の PATH を追記
+BREW_LINE='eval "$(/opt/homebrew/bin/brew shellenv)"'
+if ! grep -Fqx "$BREW_LINE" "$HOME/.zprofile"; then
+    printf '\n%s\n' "$BREW_LINE" >> "$HOME/.zprofile"
 fi
 
 # ~/bin（htseq-count リンク先）の PATH を末尾に追記
@@ -174,11 +170,17 @@ Homebrew のインストール自体は終わっているものの、PATH の設
 
 ### `Error: Cannot install under Rosetta 2 in ARM default prefix (/opt/homebrew)!`
 
-Apple Silicon Mac（M1〜M4）で、ターミナルアプリが Intel 互換モード（Rosetta 2）で起動している場合に発生します。
+Apple Silicon Mac で、ターミナルアプリが Intel 互換モード（Rosetta 2）で起動している場合に発生します（この場合 `uname -m` も `x86_64` と表示されます）。
 
 1. ターミナルを `Command + Q` で完全に終了します。
 2. Finder で「アプリケーション」＞「ユーティリティ」＞「ターミナル.app」を右クリックし、**「情報を見る」** を開きます。
 3. **「Rosetta を使用して開く」のチェックを外して** から、再度ターミナルを起動してください。
+
+### `Homebrew on macOS is only supported on Apple Silicon processors!` または `You are using macOS 14 (or older)`
+
+Homebrew の公式仕様変更により、**Intel プロセッサ搭載 Mac** および **macOS Sonoma (14) 以前** はサポート対象外となっています。
+- **Apple Silicon 搭載 Mac で macOS 14 以前をお使いの場合：** 「システム設定」＞「一般」＞「ソフトウェアアップデート」から **macOS Sequoia (15) 以降** へアップデートしたうえで再度お試しください。
+- **Intel Mac をお使いの場合：** 本手順での構築には対応していないため、Windows 11 搭載 PC など別の対応環境をご利用ください。
 
 ### `error: externally-managed-environment`（`pip` 実行時のエラー）
 
@@ -204,7 +206,7 @@ vdb-config -i
 
 ## 8. それでも解決しない場合（ChatGPT 等に相談する場合）
 
-上記を試しても解決しない場合は、ChatGPT 等に相談してください。相談するときは、**実行したコマンドと、エラーが表示された部分を省略せずに**伝えると原因を特定しやすくなります。
+上記を試しても解決しない場合は、ChatGPT 等のAIサービスの利用を検討してください。利用するときは、**実行したコマンドと、エラーが表示された部分を省略せずに**伝えると原因を特定しやすくなります。
 
 次の情報をまとめて提示してください。
 
@@ -214,10 +216,10 @@ vdb-config -i
 4. `sw_vers` の実行結果
 5. `command -v 対象コマンド` の実行結果（対象コマンドを置き換えて実行）
 
-ChatGPT に相談する場合は、次の文章をコピーして、末尾にコマンドやエラー内容を貼り付けてください。
+ChatGPT 等に相談する場合は、次の文章をコピーして、末尾にコマンドやエラー内容を貼り付けてください。
 
 ```text
-macOS 上に Homebrew を使ってバイオインフォマティクス解析ソフトウェアを導入しています。
+Apple Silicon 搭載 Mac（macOS Sequoia 15 以降）上に Homebrew を使ってバイオインフォマティクス解析ソフトウェアを導入しています。
 以下のコマンドを実行したところエラーが発生しました。
 
 【実行したコマンド】
@@ -236,12 +238,12 @@ macOS 上に Homebrew を使ってバイオインフォマティクス解析ソ�
 既存のファイルやソフトウェアを削除・上書きするコマンド、sudo を使うコマンド、--break-system-packages を使うコマンドは避け、実行前にその目的と影響を説明してください。
 ```
 
-> **⚠️ セキュリティ上の注意**
+> **⚠️ セキュリティ上の注意**  
 > パスワード、API キー、個人情報などは貼り付けないでください。また、内容を理解できないまま `rm -rf`、`chmod 777`、`sudo pip`、`--break-system-packages` などを含むコマンドを実行しないでください。
 
 ---
 
-## 参考リンク
+### 参考リンク
 
 - [Homebrew 公式ドキュメント](https://docs.brew.sh/)
 - [NCBI: Installing SRA Toolkit](https://github.com/ncbi/sra-tools/wiki/02.-Installing-SRA-Toolkit)
