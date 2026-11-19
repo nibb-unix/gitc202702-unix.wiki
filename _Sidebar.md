@@ -6,6 +6,7 @@
 ### 🛠️ 事前準備（Step 1〜4）
 - [[環境構築の総合案内（Step 1 & Step 2）|setup]]
   - [[Windows 11 の環境構築（Step 1 & Step 2）|setup_win]]
+    - [[Windows 11 手動インストール手順|setup_win_manual]]
   - [[macOS の環境構築（Step 1 & Step 2）|setup_mac]]
   - [[自動セットアップスクリプト（.sh）とは？|setup_script]]
 - [[Step 3：R のセットアップ|r_setup]]
