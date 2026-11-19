@@ -29,24 +29,35 @@
 コース開始前までに、**以下の Step 1 から Step 4 を順番に完了させておいてください。**  
 会場参加予定の方に関しましては、解析ソフトウェアを準備した演習環境を別途用意しておりますので、こちらの Step 1 〜 4 の操作は必要ありません。
 
-### Step 1：UNIX環境の土台づくり（ターミナル / WSL・Ubuntu の準備）【公開中】
-お使いのOS（Windows 11 または macOS）に合わせて、UNIXコマンドが実行できる基本環境を準備します。
-- **[[環境構築の総合案内（まずはこちらをお読みください）|setup]]**
-  - **Windows 11 をお使いの方：** [[Windows 11 の環境構築（1. WSL2・Ubuntu 24.04 の導入）|setup_win]]
-  - **macOS をお使いの方：** [[macOS の環境構築（1. ターミナル・Homebrew の導入）|setup_mac]]
+> **【重要】macOS をお使いの方へ（推奨・サポート環境）**
+> - **推奨・サポート環境:**
+>   - **CPU:** Apple Silicon 搭載 Mac（M1 / M2 / M3 / M4 / M5 チップ等）
+>   - **OS:** **macOS Sequoia (15) 以降**（Sequoia 15 / Tahoe 26 / Golden Gate 27）
+> - **手順:** **[[macOS の環境構築（Step 1 & Step 2）|setup_mac]]**
+>
+> **⚠️ 古い macOS や Intel Mac をお使いの方へ**  
+> パッケージ管理ツール（Homebrew）の公式仕様変更により、**macOS Sonoma (14) 以前** および **Intel プロセッサ搭載 Mac** はサポート対象外となります（新規インストール不可、またはソースからの長時間ビルドが必要となり正常に完了しません）。
+> - **Apple Silicon 搭載 Mac をお使いの方：** 「システム設定」＞「一般」＞「ソフトウェアアップデート」から **macOS Sequoia (15) 以降** にアップデートした上で手順を進めてください。
+> - **Intel Mac をお使いの方：** 本手順での環境構築には対応しておりません。Windows 11 搭載 PC など、別の対応環境でのご参加をご検討ください。
 
-### Step 2：UNIX 各種解析ソフトウェアの導入【公開中】
-Step 1 で用意した UNIX 環境上で、事務局用意のセットアップスクリプト（`.sh`）を実行し、講義で使用する解析ツール一式（`bowtie2`, `samtools`, `seqkit`, `fastqc` 等）を一括インストールします。
-- **Windows 11 をお使いの方：** [[Windows 11 の環境構築（2. 解析ソフトウェアの自動インストール）|setup_win]]
-- **macOS をお使いの方：** [[macOS の環境構築（2. 解析ソフトウェアの自動インストール）|setup_mac]]
-- **参考解説：** [[自動セットアップスクリプト（.sh）とは？|setup_script]]
+### Step 1：UNIX環境の土台づくり【公開中】
+OSに合わせて、UNIXコマンドが実行できる基本環境を準備します。
+- **[[環境構築の総合案内（まずはこちらをお読みください）|setup]]**
+  - **[[Windows 11 の環境構築（Step 1：WSL2・Ubuntu 24.04）|setup_win]]**
+  - **[[macOS の環境構築（Step 1：Homebrew）|setup_mac]]** *(※Apple Silicon / Sequoia 15 以降)*
+
+### Step 2：UNIX 解析ソフトウェアの導入【公開中】
+Step 1 の環境上でセットアップスクリプト（`.sh`）を実行し、解析ツール一式（`bowtie2`, `samtools`, `seqkit` 等）を一括導入します。
+- **[[Windows 11 の環境構築（Step 2：ソフト一括導入）|setup_win]]**
+- **[[macOS の環境構築（Step 2：ソフト一括導入）|setup_mac]]**
+- 参考解説：[[自動セットアップスクリプト（.sh）とは？|setup_script]]
 
 ### Step 3：R および事前パッケージのセットアップ【公開中】
-統計解析・可視化で使用する「R」本体のインストールと、講義で使用するパッケージの事前導入を行います。
+統計解析・可視化で使用する「R」本体と、講義用パッケージを事前導入します。
 - **[[R およびパッケージのセットアップ|r_setup]]**
 
-### Step 4：サンプルデータのダウンロードと配置【開催直前（2027年1月28日頃）公開予定】
-実習で使用するサンプルデータ（`gitc` フォルダ）をダウンロード・解凍し、`~/gitc/data` に配置します。
+### Step 4：サンプルデータの準備【開催直前（2027年1月28日頃）公開予定】
+実習用サンプルデータ（`gitc` フォルダ）をダウンロードし、`~/gitc/data` に配置します。
 - **[[サンプルデータのダウンロードと配置手順|dataset]]**
   - ※URLおよび取得用コマンドは公開準備が整い次第、上記ページに掲載します。
 
@@ -89,13 +100,15 @@ Step 1 で用意した UNIX 環境上で、事務局用意のセットアップ�
 
 ### トラブルシューティング・正誤表
 - **[[よくある質問（FAQ・エラー逆引き集）|faq]]**
+- **[[Windows 11 手動インストール・エラー対処手順|setup_win_manual]]**
+- **[[macOS 手動インストール・エラー対処手順|setup_mac_manual]]**
 - **[[Errata（正誤表）|errata]]**
 
 ### 補足・発展資料
 - **[[補足：公的データベースからのRNA-Seqデータのダウンロード|suppl]]**
 - **[[【発展・Tips】Windows（C・Dドライブ等）のデータをUbuntuから扱う方法|tips_win_drives]]** *(講習会後にご自身の研究データを解析する方向け)*
 - **[[計算科学研究センター（RCCS）ジョブ管理システムを介したジョブの実行|rccs_job]]**
-- [macOSにおけるHomebrewの使い方](https://github.com/nibb-unix/gitc202702-unix/blob/main/documents/setup_mac.pdf)
+- [UNIX環境の構築（macOS編）PDFマニュアル](https://github.com/nibb-unix/gitc202702-unix/blob/main/documents/setup_mac.pdf)
 
 ---
 
