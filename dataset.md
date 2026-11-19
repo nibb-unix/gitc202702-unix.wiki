@@ -74,7 +74,9 @@ unzip 【公開時に確定するZIPファイル名】.zip
 3. 続いて、**Windows のデスクトップ上に Ubuntu 側の `~/gitc` へ繋がるショートカット（`gitc`）を自動作成**するため、以下の1行をそのままコピー＆ペーストして実行してください。
 
 ```bash
-powershell.exe -NoProfile -Command "\$ws = New-Object -ComObject WScript.Shell; \$s = \$ws.CreateShortcut([Environment]::GetFolderPath('Desktop') + '\gitc.lnk'); \$s.TargetPath = '\\\\wsl.localhost\\' + \$env:WSL_DISTRO_NAME + '\\home\\$USER\\gitc'; \$s.Save()"
+target="$(wslpath -w "$HOME/gitc")"
+
+powershell.exe -NoProfile -Command "\$ws = New-Object -ComObject WScript.Shell; \$s = \$ws.CreateShortcut([Environment]::GetFolderPath('Desktop') + '\gitc.lnk'); \$s.TargetPath = '$target'; \$s.Save()"
 ```
 
 4. 最後に以下のコマンドを実行し、`1_unix` や `2_R` などのフォルダ一覧が表示されれば配置完了です。
