@@ -4,27 +4,24 @@
 
 **最初からすべての手順をやり直す必要はありません。** セルフチェックで `[NG]` になった項目に対応する手順だけを実行してください。すでに正常に利用できるソフトウェアを再インストールする必要はありません。
 
-> **⚠️ 注意**  
-> 以下の手順はすべて、Windows 11 の WSL2 上に構築した **Ubuntu 24.04** を対象としています。**Ubuntu のターミナル**で実行してください（Windows の PowerShell やコマンドプロンプトでは実行しないでください）。
+> **⚠️ 注意（対象環境）**  
+> 以下の手順はすべて、**Windows 11（サポート期間内）の WSL 2 上に構築した Ubuntu 24.04 LTS** を対象としています。必ず **Ubuntu のターミナル** で実行してください（Windows 10 はサポート対象外であり、また Windows の PowerShell やコマンドプロンプトでは実行しないでください）。
 
 ---
 
-## 1. 最初に CPU アーキテクチャを確認する
+## 1. 最初に Ubuntu バージョンと CPU アーキテクチャを確認する
 
-SRA Toolkit と SeqKit は、お使いの PC の CPU アーキテクチャによってダウンロードするファイルが異なります。まず、次のコマンドを実行してください。
+お使いの環境が **Ubuntu 24.04** であること、および PC の CPU アーキテクチャ（SRA Toolkit と SeqKit の取得先分岐に使用）を確認するため、次の2つのコマンドを実行してください。
 
 ```bash
+grep PRETTY_NAME /etc/os-release
 uname -m
 ```
 
-表示結果は主に次のいずれかです。
-
-| 表示結果 | Windows PC の例 |
-| :--- | :--- |
-| `x86_64` | Intel / AMD 搭載 PC（一般的な Windows PC） |
-| `aarch64` | ARM64 搭載 PC（Snapdragon 搭載機など） |
-
-以降の SRA Toolkit と SeqKit の手順では、この表示結果に合ったものを選んでください。
+| 確認項目 | 正常な表示結果（サポート対象） | 対象外・要確認となる表示結果 |
+| :--- | :--- | :--- |
+| `PRETTY_NAME` | **`Ubuntu 24.04.x LTS`** | `Ubuntu 22.04` 以前や他の OS（Ubuntu 24.04 を導入してください） |
+| `uname -m` | **`x86_64`**（Intel / AMD 搭載 PC）<br>**`aarch64`**（ARM64 / Snapdragon 搭載機等） | その他のアーキテクチャは本手順の対象外です |
 
 ---
 
@@ -50,7 +47,7 @@ sudo apt-get update
 | `blastn`（`ncbi-blast+`） | `sudo apt-get install -y ncbi-blast+` |
 | Python と `numpy` / `HTSeq` | `sudo apt-get install -y python3 python3-numpy python3-htseq` |
 
-> **Python ライブラリに関する注意**  
+> **⚠️ Python ライブラリに関する重要な注意**  
 > Python ライブラリは、Ubuntu 24.04 の公式パッケージから導入します。**`sudo pip` や `pip install --break-system-packages` は実行しないでください。** Ubuntu が管理する Python 環境と競合するおそれがあります。
 
 `python3-htseq` が「パッケージが見つからない（`Unable to locate package`）」と表示される場合は、Ubuntu の Universe リポジトリが有効になっていない可能性があります。次のコマンドを実行してから、上記のインストールを再試行してください。
@@ -148,7 +145,7 @@ NCBI が公開している Ubuntu 用バイナリをダウンロードします�
 
 ---
 
-## 5. PATH（コマンドへの道筋）の設定
+## 5. PATH（コマンドへの道筋）の設定（`~/.bashrc`）
 
 SRA Toolkit または SeqKit を `~/bin` 以下に手動で配置した場合は、Ubuntu がコマンドの場所を見つけられるように PATH を設定します。
 
@@ -164,7 +161,7 @@ fi
 source "$HOME/.bashrc"
 ```
 
-`source ~/.bashrc` を実行した時点で、現在開いているターミナルに設定が反映されます。反映されない場合は、Ubuntu のターミナルを閉じて開き直してください。
+`source ~/.bashrc` を実行した時点で、現在開いているターミナルに設定が反映されます。確実に反映させるため、一度 Ubuntu のターミナルを「×」ボタンで閉じて開き直すこともおすすめします。
 
 ---
 
@@ -185,7 +182,7 @@ done
 続いて、Ubuntu 標準の Python で `numpy` と `HTSeq` を読み込めるか確認します。
 
 ```bash
-/usr/bin/python3 -c "import numpy, HTSeq; print('numpy:', numpy.__version__); print('HTSeq: import OK')"
+/usr/bin/python3 -c "import numpy, HTSeq; print('numpy:', numpy.__version__); print('HTSeq:', HTSeq.__version__)"
 ```
 
 SeqKit と SRA Toolkit のバージョンも確認します。
@@ -197,7 +194,7 @@ fasterq-dump --version
 
 すべてのコマンドが `[OK]` となり、Python の確認とバージョン確認でエラーが出なければ、基本的な導入確認は完了です。
 
-同じコマンドが複数の場所に存在する場合は、次のコマンドで候補を確認できます（表示された最初のパスが通常は実際に優先して使われます）。
+同じコマンドが複数の場所に存在する場合は、次のコマンドで候補を確認できます（表示された最初のパスが実際に優先して使われます）。
 
 ```bash
 type -a seqkit fasterq-dump python3
@@ -210,6 +207,12 @@ type -a seqkit fasterq-dump python3
 
 ## 7. よくあるエラーと対処
 
+### WSL 2 や仮想化機能に関するエラー（`仮想化機能を有効にしてください` / `WslRegisterDistribution failed`）
+
+Ubuntu の初回起動時や `wsl --install` 実行時にこのエラーが出る場合、PC の**仮想化機能（Intel VT-x / AMD-V）が無効**になっているか、WSL 2 のコンポーネントが未更新である可能性があります。
+1. **Windows の PowerShell（管理者として実行）** で `wsl --update` と `wsl --set-default-version 2` を実行し、PC を再起動してください。
+2. それでも解消しない場合は、PC 起動時に UEFI（BIOS）設定画面を開き、仮想化機能（Virtualization Technology / SVM Mode）を有効にしてください（大学・研究機関の管理 PC では管理者による制限がかかっている場合があります）。
+
 ### `Unable to locate package`（パッケージが見つからない）
 
 まず、パッケージリストを更新します。
@@ -219,8 +222,6 @@ sudo apt-get update
 ```
 
 `python3-htseq` が見つからない場合は、「2. 基本ツールの個別インストール」にある Universe リポジトリの設定も確認してください。
-
----
 
 ### `Could not resolve host` / `Connection timed out`（通信エラー）
 
@@ -232,13 +233,9 @@ wsl --shutdown
 
 *(※このコマンドは Ubuntu のターミナルではなく、Windows の PowerShell で実行します)*
 
----
-
 ### `command not found`（コマンドが見つからない）
 
 手動インストール後に PATH の設定をしていない、または設定が現在のターミナルに反映されていない可能性があります。「5. PATH（コマンドへの道筋）の設定」を実行し、それでも解決しなければ「6. インストール結果を確認する」で実行ファイルの場所を確認してください。
-
----
 
 ### `ModuleNotFoundError: No module named 'HTSeq'`（Python ライブラリが見つからない）
 
@@ -250,8 +247,6 @@ Conda や venv など、Ubuntu 標準とは別の Python 環境を使用して�
 
 このコマンドが成功する場合、`apt` による導入自体はできています。解析に使用する Python 環境が別にある場合は、その環境に合わせた導入方法を講習担当者に確認してください。システム Python に対して `pip install --break-system-packages` を実行しないでください。
 
----
-
 ### `dpkg was interrupted`（パッケージ設定が中断された）
 
 `apt` の処理が途中で中断された場合は、次を実行して未完了の設定を修復してから、インストールを再試行してください。
@@ -262,8 +257,6 @@ sudo apt-get -f install
 sudo apt-get update
 ```
 
----
-
 ### SRA のデータ取得時に接続・設定エラーが出る
 
 `fasterq-dump --version` が成功しても、NCBI からデータを取得する際に別の接続・設定エラーが出ることがあります。その場合は、SRA Toolkit の設定画面を起動する次のコマンドや、NCBI の公式設定ガイドを確認してください。
@@ -272,15 +265,17 @@ sudo apt-get update
 vdb-config -i
 ```
 
-設定画面が表示されたら、NCBI の案内に従って `Main` 画面の `Remote Access` を有効にしてください（キャッシュを利用する場合は `Cache` タブの設定も確認します）。  
-*(※テキストベースの操作画面が開きます。`Tab` キーや矢印キーで項目を移動し、`s` キーで保存、`x` キーで終了できます)*  
+設定画面が表示されたら、NCBI の案内に従って `Main` 画面の `Remote Access` を有効にしてください（キャッシュを利用する場合は `Cache` タブの設定も確認します）。
+
+*(※テキストベースの操作画面が開きます。`Tab` キーや矢印キーで項目を移動し、`s` キーで保存、`x` キーで終了できます)*
+
 画面の項目や操作方法が異なる場合は、[NCBI の Quick Toolkit Configuration](https://github.com/ncbi/sra-tools/wiki/03.-Quick-Toolkit-Configuration) を参照してください。
 
 ---
 
 ## 8. それでも解決しない場合（ChatGPT 等に相談する場合）
 
-上記を試しても解決しない場合は、ChatGPT 等に相談してください。相談するときは、**実行したコマンドと、エラーが表示された部分を省略せずに**伝えると原因を特定しやすくなります。
+上記を試しても解決しない場合は、ChatGPT 等のAIサービスの利用を検討してください。利用するときは、実行したコマンドと、エラーが表示された部分を省略せずに伝えると原因を特定しやすくなります。
 
 次の情報をまとめて提示してください。
 
@@ -290,7 +285,7 @@ vdb-config -i
 4. `cat /etc/os-release` の実行結果
 5. `command -v 対象コマンド` の実行結果（対象コマンドを置き換えて実行）
 
-ChatGPT に相談する場合は、次の文章をコピーして、末尾にコマンドやエラー内容を貼り付けてください。
+ChatGPT 等に相談する場合は、次の文章をコピーして、末尾にコマンドやエラー内容を貼り付けてください。
 
 ```text
 Windows 11 の WSL2 上に Ubuntu 24.04 を構築し、解析ソフトウェアを導入しています。
@@ -317,7 +312,7 @@ Windows 11 の WSL2 上に Ubuntu 24.04 を構築し、解析ソフトウェア�
 
 ---
 
-## 参考リンク
+### 参考リンク
 
 - [NCBI: Installing SRA Toolkit](https://github.com/ncbi/sra-tools/wiki/02.-Installing-SRA-Toolkit)
 - [NCBI: Quick Toolkit Configuration](https://github.com/ncbi/sra-tools/wiki/03.-Quick-Toolkit-Configuration)
