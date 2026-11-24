@@ -70,8 +70,6 @@
 - **[[補足：公的データベースからのRNA-Seqデータのダウンロード|suppl]]**
 - **[[【発展・Tips】Windows（C・Dドライブ等）のデータをUbuntuから扱う方法|tips_win_drives]]** *(講習会後にご自身の研究データを解析する方向け)*
 - **[[計算科学研究センター（RCCS）ジョブ管理システムを介したジョブの実行|rccs_job]]**
-- [UNIX環境の構築（macOS編）PDFマニュアル](https://github.com/nibb-unix/gitc202702-unix/blob/main/documents/setup_mac.pdf)
-- **[[著作権・利用条件および免責事項|terms]]**
 
 ---
 
