@@ -17,16 +17,12 @@
 > **⚠️ 【重要】Windows 11 をお使いの方へ**  
 > R は Step 1 で導入した Ubuntu（WSL2）の中ではなく、**普段使っている Windows 側の通常のアプリケーションとして** インストールしてください（グラフの画面表示やマウス操作を行うため）。
 
-### インストール手順（Windows 11 / macOS 共通）
+### インストール手順
 
 1. **R 公式サイト（CRAN）** にアクセスします。
    - [The Comprehensive R Archive Network (CRAN)](https://cran.r-project.org/)
-2. ページ上部の **「Download R for Windows」** または **「Download R for macOS」** をクリックします。
-   - **Windows 11 の場合：**  
-     「base」＞「Download R-4.x.x for Windows」の順にクリックし、インストーラ（`.exe`）をダウンロードします。
-   - **macOS の場合：**  
-     Apple Silicon 搭載 Mac 用のインストーラ **`R-4.x.x-arm64.pkg`** をダウンロードします。  
-     *(※本コースは Apple Silicon 搭載 Mac 専用のため、Intel Mac 用の `x86_64.pkg` は選択しないでください)*
+2. ページ上部の「base」->「Download R-4.x.x for Windows」をクリックし、インストーラ（`.exe`）をダウンロードします。
+   
 3. ダウンロードしたインストーラをダブルクリックし、画面の指示に従ってインストールを完了させます（すべて初期設定のまま「次へ / 続ける」で問題ありません）。
 
 - **参考資料：** R の基本操作については、予習テキスト [R入門（予習用）PDF](https://github.com/nibb-unix/gitc202702-unix/blob/main/documents/r_pre.pdf) もあわせてご参照ください。
@@ -108,6 +104,6 @@ library(gplots)
 
 **▶ 次のステップへ:**  
 これで Step 1 〜 Step 3 の環境・ソフトウェア準備は完了です！  
-続いて、開催直前に公開される **[[Step 4：サンプルデータの準備|dataset]]** へお進みください（公開前は先に **[[宿題（予習課題）|homework]]** に取り組むことができます）。
+続いて、開催直前に公開される **[[Step 4：サンプルデータの準備|dataset]]** へお進みください（公開前は先に **[[宿題|homework]]** に取り組むことができます）。
 
 * **[[トップページ（講義資料一覧）へ戻る|Home]]**
