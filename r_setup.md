@@ -3,7 +3,7 @@
 本ページでは、講義（「R入門」「統計学入門」など）で使用する統計解析ソフトウェア **「R」** 本体のインストールと、事前に必要な追加パッケージ（**`coop`** および **`gplots`**）の導入手順を説明します。
 
 > **💡 事前にご確認ください（動作環境・前提条件）**  
-> 本手順は、**[[Step 0：動作環境・前提条件の確認|Home]]** を満たす以下の環境を対象としています。
+> 本手順は、**[[事前準備の総合案内|setup]]** に記載の動作環境を満たす以下の PC を対象としています。
 > - **Windows をお使いの方：** **Windows 11**（サポート期間内のバージョン）
 > - **macOS をお使いの方：** **Apple Silicon 搭載 Mac**（M1 / M2 / M3 / M4 / M5 等）かつ **macOS Sequoia (15) 以降**
 
@@ -20,7 +20,7 @@
 ### インストール手順（Windows 11 / macOS 共通）
 
 1. **R 公式サイト（CRAN）** にアクセスします。
-   - [The Comprehensive R Archive Network (CRAN)](https://cran.r-project.org/)
+   - 👉 [The Comprehensive R Archive Network (CRAN)](https://cran.r-project.org/)
 2. ページ上部の **「Download R for Windows」** または **「Download R for macOS」** をクリックします。
    - **Windows 11 の場合：**  
      「base」＞「Download R-4.x.x for Windows」の順にクリックし、インストーラ（`.exe`）をダウンロードします。
@@ -108,6 +108,6 @@ library(gplots)
 
 **▶ 次のステップへ:**  
 これで Step 1 〜 Step 3 の環境・ソフトウェア準備は完了です！  
-続いて、開催直前に公開される **[[Step 4：サンプルデータの準備|dataset]]** へお進みください（公開前は先に **[[宿題（予習課題）|homework]]** に取り組むことができます）。
+続いて、開催直前に公開される **[[Step 4：サンプルデータの準備|dataset]]** へお進みください（公開前は先に **[[宿題|homework]]** に取り組むことができます）。
 
 * **[[トップページ（講義資料一覧）へ戻る|Home]]**
