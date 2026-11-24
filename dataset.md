@@ -71,11 +71,10 @@ curl -LO https://www.nibb.ac.jp/gitc/dataset/【公開時に確定するZIPフ�
 unzip 【公開時に確定するZIPファイル名】.zip
 ```
 
-3. 続いて、**Windows のデスクトップ上に Ubuntu 側の `~/gitc` へ繋がるショートカット（`gitc`）を自動作成**するため、以下の1行をそのままコピー＆ペーストして実行してください。
+3. 続いて、**Windows のデスクトップ上に Ubuntu 側の `~/gitc` へ繋がるショートカット（`gitc`）を自動作成**するため、以下の2行をコピー＆ペーストして実行してください。
 
 ```bash
 target="$(wslpath -w "$HOME/gitc")"
-
 powershell.exe -NoProfile -Command "\$ws = New-Object -ComObject WScript.Shell; \$s = \$ws.CreateShortcut([Environment]::GetFolderPath('Desktop') + '\gitc.lnk'); \$s.TargetPath = '$target'; \$s.Save()"
 ```
 
@@ -124,7 +123,8 @@ cp /mnt/c/Users/＜Windowsユーザー名＞/Downloads/【公開時に確定す�
 
 # 3. 解凍とデスクトップショートカットの作成
 unzip 【公開時に確定するZIPファイル名】.zip
-powershell.exe -NoProfile -Command "\$ws = New-Object -ComObject WScript.Shell; \$s = \$ws.CreateShortcut([Environment]::GetFolderPath('Desktop') + '\gitc.lnk'); \$s.TargetPath = '\\\\wsl.localhost\\' + \$env:WSL_DISTRO_NAME + '\\home\\$USER\\gitc'; \$s.Save()"
+target="$(wslpath -w "$HOME/gitc")"
+powershell.exe -NoProfile -Command "\$ws = New-Object -ComObject WScript.Shell; \$s = \$ws.CreateShortcut([Environment]::GetFolderPath('Desktop') + '\gitc.lnk'); \$s.TargetPath = '$target'; \$s.Save()"
 ```
 
 ---
@@ -134,7 +134,7 @@ powershell.exe -NoProfile -Command "\$ws = New-Object -ComObject WScript.Shell; 
 - **`curl: (22) The requested URL returned error: 404` と表示される場合**
   サンプルデータがまだ公開されていないか、URLのコピーが不完全である可能性があります。公開アナウンス後であるかをご確認のうえ、URL全体が正しくコピーされているかお確かめください。
 - **`unzip: command not found` と表示される場合**
-  Step 2 の解析ソフトウェア導入が完了していません。[[環境構築の総合案内（Step 1 & Step 2）|setup]] に戻り、セットアップを完了させてください。
+  Step 2 の解析ソフトウェア導入が完了していません。[[事前準備の総合案内|setup]] から各OSの手順へ進み、セットアップを完了させてください。
 - **ダウンロード後に不要になった ZIP ファイルを消したい場合**
   解凍が完了して `~/gitc/data` の中身が確認できた後は、ホームディレクトリ直下の ZIP ファイルは削除しても構いません（`rm ~/【ZIPファイル名】.zip`）。
 
@@ -142,4 +142,4 @@ powershell.exe -NoProfile -Command "\$ws = New-Object -ComObject WScript.Shell; 
 
 **▶ 事前準備完了！次のステップへ:**  
 これで **Step 1 〜 Step 4** の事前セットアップはすべて完了です！  
-コース当日までに、**[[宿題（予習課題）|homework]]** に取り組んだ上でトレーニングコースにご参加ください。
+コース当日までに、**[[宿題|homework]]** に取り組んだ上でトレーニングコースにご参加ください。
