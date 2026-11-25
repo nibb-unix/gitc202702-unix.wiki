@@ -10,7 +10,7 @@
 - [[Step 1 & 2：macOS 環境構築|setup_mac]]
 - [[Step 3：R のセットアップ|r_setup]]
 - [[Step 4：サンプルデータの準備|dataset]]
-- *(参考：[[自動セットアップスクリプトとは？|setup_script]])*
+  - 参考：[[自動セットアップスクリプトとは？|setup_script]]
 
 ---
 
