@@ -17,6 +17,7 @@
 ---
 
 ### 📚 講義・演習関連
+- [[Zoomへの参加方法|zoom]]
 - [[日程・タイムテーブル|program]]
 - [[宿題|homework]]
 - [[演習問題 (Exercise)|exercise]]
