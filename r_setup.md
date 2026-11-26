@@ -76,8 +76,17 @@ chooseCRANmirror()
 install.packages(c("coop", "gplots"), dependencies = TRUE)
 ```
 
-> **途中で英語の質問が出た場合**  
-> インストール中に `Do you want to install from sources the packages which need compilation? (Yes/no/cancel)` と聞かれた場合は、キーボードで **`no`** と入力して `Enter` キーを押してください（バイナリ版がそのままスムーズに入ります）。
+---
+
+> **💡 インストール途中で確認画面や質問が出た場合（プランA・B 共通）**
+>
+> - **【Windows 11】個人用ライブラリの作成ポップアップが出た場合**  
+>   初回インストール時、以下の2つの確認ダイアログが順番に表示されることがあります（通常の正常な動作です）。
+>   1. `Would you like to use a personal library instead?`（代わりに個人用ライブラリを使用しますか？） → **「はい (Yes)」** をクリック
+>   2. `パッケージをインストールするために個人的なライブラリ 'C:\Users\...\AppData\Local\R\win-library\4.x' を作りたいのですか？`（`Would you like to create a personal library ...`） → **「はい (Yes)」** をクリック
+>
+> - **【共通】コンパイルに関する英語の質問が出た場合**  
+>   コンソール上に `Do you want to install from sources the packages which need compilation? (Yes/no/cancel)` と表示された場合は、キーボードで **`no`** と入力して `Enter` キーを押してください（バイナリ版がそのままスムーズに入ります）。
 
 ---
 
@@ -110,4 +119,4 @@ library(gplots)
 これで Step 1 〜 Step 3 の環境・ソフトウェア準備は完了です！  
 続いて、開催直前に公開される **[[Step 4：サンプルデータの準備|dataset]]** へお進みください（公開前は先に **[[宿題|homework]]** に取り組むことができます）。
 
-* **[[トップページ（講義資料一覧）へ戻る|Home]]**
+- **[[トップページ（講義資料一覧）へ戻る|Home]]**
