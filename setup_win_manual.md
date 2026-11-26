@@ -66,18 +66,19 @@ sudo apt-get update
 
 ### ARM64（`aarch64`）の場合
 
-Ubuntu の公式パッケージからインストールします。
+Ubuntu の公式パッケージからインストールし、未設定の場合は初期設定を行います。
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y sra-toolkit
+[ -f "$HOME/.ncbi/user-settings.mkfg" ] || vdb-config --restore-defaults >/dev/null 2>&1 || true
 ```
 
 *(※ARM64 では Ubuntu の `apt` パッケージを使用するため、Intel / AMD 向けに NCBI から取得するバイナリとは SRA Toolkit のバージョンが異なる場合があります。導入後は「6. インストール結果を確認する」でバージョンを確認してください)*
 
 ### Intel / AMD（`x86_64`）の場合
 
-NCBI が公開している Ubuntu 用バイナリをダウンロードします。以下のコマンドは、一時フォルダに展開してから `~/bin/sratoolkit` に配置します（既存の配置先がある場合は、削除せず日時付きの名前に変更して退避します）。
+NCBI が公開している Ubuntu 用バイナリをダウンロードします。以下のコマンドは、一時フォルダに展開してから `~/bin/sratoolkit` に配置し、初期設定を行います（既存の配置先がある場合は、削除せず日時付きの名前に変更して退避します）。
 
 ```bash
 (
@@ -101,10 +102,14 @@ NCBI が公開している Ubuntu 用バイナリをダウンロードします�
     fi
 
     mv "$SRA_DIR" "$HOME/bin/sratoolkit"
+
+    if [ ! -f "$HOME/.ncbi/user-settings.mkfg" ]; then
+        "$HOME/bin/sratoolkit/bin/vdb-config" --restore-defaults >/dev/null 2>&1 || true
+    fi
 )
 ```
 
-ダウンロードや展開でエラーが表示された場合は、そのエラー内容を確認してください。成功した場合は、次の「5. PATH（コマンドへの道筋）の設定」に進みます。
+ダウンロードや展開でエラーが表示された場合は、そのエラー内容を確認してください。成功した場合は、次の「5. シェル環境（`PATH`・`ls` 表示）の設定」に進みます。
 
 ---
 
@@ -145,23 +150,49 @@ NCBI が公開している Ubuntu 用バイナリをダウンロードします�
 
 ---
 
-## 5. PATH（コマンドへの道筋）の設定（`~/.bashrc`）
+## 5. シェル環境（`PATH`・`ls` 表示）の設定（`~/.bashrc`）
 
-SRA Toolkit または SeqKit を `~/bin` 以下に手動で配置した場合は、Ubuntu がコマンドの場所を見つけられるように PATH を設定します。
+講義の実習で使用する `~/bin` ディレクトリおよび手動配置したツール（`seqkit`, `sratoolkit`）をどこからでも呼び出せるようにし、さらに `ls` の色分け表示を確認・設定します。
 
-次のコマンドは、設定が `~/.bashrc` にまだ存在しない場合だけ追記します（PATH の先頭に追加するため、今回手動で配置したツールを優先して呼び出せます）。
+次のコマンドは、既存の `PATH` 優先順位やユーザー独自の `ls` 設定（Ubuntu 標準設定を含む）を上書きせず、未設定の項目だけを `~/.bashrc` に安全に追記します。
 
 ```bash
-PATH_LINE='export PATH="$HOME/bin:$HOME/bin/sratoolkit/bin:$PATH"'
+mkdir -p "$HOME/bin"
+touch "$HOME/.bashrc"
 
-if ! grep -Fqx "$PATH_LINE" "$HOME/.bashrc"; then
-    printf '\n%s\n' "$PATH_LINE" >> "$HOME/.bashrc"
+if ! grep -Fq "# Added by NIBB GITC setup script (User bin PATH)" "$HOME/.bashrc" && \
+   ! grep -Fq 'export PATH="$PATH:$HOME/bin:$HOME/bin/sratoolkit/bin"' "$HOME/.bashrc"; then
+    cat << 'EOF' >> "$HOME/.bashrc"
+
+# Added by NIBB GITC setup script (User bin PATH)
+case ":$PATH:" in
+    *":$HOME/bin:"*) ;;
+    *) [ -d "$HOME/bin" ] && export PATH="$PATH:$HOME/bin" ;;
+esac
+if [ -d "$HOME/bin/sratoolkit/bin" ]; then
+    case ":$PATH:" in
+        *":$HOME/bin/sratoolkit/bin:"*) ;;
+        *) export PATH="$PATH:$HOME/bin/sratoolkit/bin" ;;
+    esac
+fi
+EOF
+fi
+
+if ! grep -Eq '^[[:space:]]*[^#]*(alias[[:space:]]+ls=|ls[[:space:]]*\(\))' "$HOME/.bashrc" "$HOME/.bash_aliases" 2>/dev/null && \
+   ! grep -Fq "# Added by NIBB GITC setup script (ls color)" "$HOME/.bashrc" 2>/dev/null; then
+    cat << 'EOF' >> "$HOME/.bashrc"
+
+# Added by NIBB GITC setup script (ls color)
+if [[ "$(type -t ls 2>/dev/null)" == "file" ]]; then
+    alias ls='ls -F --color=auto'
+fi
+EOF
 fi
 
 source "$HOME/.bashrc"
 ```
 
-`source ~/.bashrc` を実行した時点で、現在開いているターミナルに設定が反映されます。確実に反映させるため、一度 Ubuntu のターミナルを「×」ボタンで閉じて開き直すこともおすすめします。
+`source "$HOME/.bashrc"` を実行した時点で、現在開いているターミナルに設定が反映されます。確実に反映させるため、一度 Ubuntu のターミナルを「×」ボタンで閉じて開き直すこともおすすめします。
 
 ---
 
@@ -192,7 +223,7 @@ seqkit version
 fasterq-dump --version
 ```
 
-すべてのコマンドが `[OK]` となり、Python の確認とバージョン確認でエラーが出なければ、基本的な導入確認は完了です。
+すべてのコマンドが `[OK]` となり、Python の確認とバージョン確認でエラーが出なければ、導入確認は完了です。
 
 同じコマンドが複数の場所に存在する場合は、次のコマンドで候補を確認できます（表示された最初のパスが実際に優先して使われます）。
 
@@ -201,7 +232,7 @@ type -a seqkit fasterq-dump python3
 ```
 
 > **Python に関する注意**  
-> Conda や Python の仮想環境（venv）を有効にしている場合、`python3` が Ubuntu 標準の Python ではないことがあります。`apt` で導入した `python3-numpy` と `python3-htseq` は、基本的に Ubuntu 標準の `/usr/bin/python3` で確認してください。解析で Conda 等の別環境を使う場合は、その環境にも必要なライブラリを別途導入する必要があります。
+> Conda や Python の仮想環境（venv）を有効にしている場合、`python3` が Ubuntu 標準の Python ではないことがあります。`apt` で導入した `python3-numpy` と `python3-htseq` は、Ubuntu 標準の `/usr/bin/python3` に導入されます。講習会中は `conda deactivate` で標準環境に戻して受講するか、お使いの Conda 環境側にも同等のツール・ライブラリを導入してご利用ください。
 
 ---
 
@@ -235,17 +266,17 @@ wsl --shutdown
 
 ### `command not found`（コマンドが見つからない）
 
-手動インストール後に PATH の設定をしていない、または設定が現在のターミナルに反映されていない可能性があります。「5. PATH（コマンドへの道筋）の設定」を実行し、それでも解決しなければ「6. インストール結果を確認する」で実行ファイルの場所を確認してください。
+手動インストール後に `PATH` の設定をしていない、または設定が現在のターミナルに反映されていない可能性があります。「5. シェル環境（`PATH`・`ls` 表示）の設定」を実行し、それでも解決しなければ「6. インストール結果を確認する」で実行ファイルの場所を確認してください。
 
 ### `ModuleNotFoundError: No module named 'HTSeq'`（Python ライブラリが見つからない）
 
-Conda や venv など、Ubuntu 標準とは別の Python 環境を使用している可能性があります。まず次を実行し、Ubuntu 標準の Python で読み込めるか確認してください。
+Conda や venv など、Ubuntu 標準とは別の Python 環境が有効になっている可能性があります。まず次を実行し、Ubuntu 標準の Python で読み込めるか確認してください。
 
 ```bash
 /usr/bin/python3 -c "import numpy, HTSeq; print('OK')"
 ```
 
-このコマンドが成功する場合、`apt` による導入自体はできています。解析に使用する Python 環境が別にある場合は、その環境に合わせた導入方法を講習担当者に確認してください。システム Python に対して `pip install --break-system-packages` を実行しないでください。
+このコマンドが成功する場合、`apt` による導入自体は正常に完了しています。プロンプトの先頭に `(base)` 等が表示されている場合は `conda deactivate` を実行して標準環境に戻るか、ご使用中の Conda 環境内に `htseq` 等を導入してください。なお、システム Python に対して `pip install --break-system-packages` は実行しないでください。
 
 ### `dpkg was interrupted`（パッケージ設定が中断された）
 
@@ -273,9 +304,9 @@ vdb-config -i
 
 ---
 
-## 8. それでも解決しない場合（ChatGPT 等に相談する場合）
+## 8. それでも解決しない場合（生成AI等に相談する場合）
 
-上記を試しても解決しない場合は、ChatGPT 等に相談してください。相談するときは、**実行したコマンドと、エラーが表示された部分を省略せずに**伝えると原因を特定しやすくなります。
+上記を試しても解決しない場合は、生成AI（ChatGPT / Gemini / Claude 等）の活用もご検討ください。質問するときは、**実行したコマンドと、エラーが表示された部分を省略せずに**貼り付けると原因を特定しやすくなります。
 
 次の情報をまとめて提示してください。
 
@@ -285,7 +316,7 @@ vdb-config -i
 4. `cat /etc/os-release` の実行結果
 5. `command -v 対象コマンド` の実行結果（対象コマンドを置き換えて実行）
 
-ChatGPT に相談する場合は、次の文章をコピーして、末尾にコマンドやエラー内容を貼り付けてください。
+生成AIに相談する場合は、次の文章をコピーして、末尾にコマンドやエラー内容を貼り付けてください。
 
 ```text
 Windows 11 の WSL2 上に Ubuntu 24.04 を構築し、解析ソフトウェアを導入しています。
@@ -321,6 +352,6 @@ Windows 11 の WSL2 上に Ubuntu 24.04 を構築し、解析ソフトウェア�
 
 ---
 
-* **[[Windows 11 の環境構築（Step 1 & Step 2）へ戻る|setup_win]]**
-* **[[Step 3：R および事前パッケージのセットアップへ進む|r_setup]]**
-* **[[トップページ（講義資料一覧）へ戻る|Home]]**
+- **[[Windows 11 の環境構築（Step 1 & Step 2）へ戻る|setup_win]]**
+- **[[Step 3：R および事前パッケージのセットアップへ進む|r_setup]]**
+- **[[トップページ（講義資料一覧）へ戻る|Home]]**
