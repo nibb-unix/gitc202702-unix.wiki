@@ -35,7 +35,7 @@ brew --version
 ```
 
 - `xcode-select -p` で `/Library/Developer/CommandLineTools` 等のパスが表示され、`brew --version` でバージョンが表示されれば、土台は正常です。
-- **`zsh: command not found: brew`** と表示される場合は、Homebrew の PATH が通っていない可能性があります。次のコマンドを実行してから再度 `brew --version` をお試しください（詳しくは「5. PATH（コマンドへの道筋）の設定」も参照してください）。
+- **`zsh: command not found: brew`** と表示される場合は、Homebrew の `PATH` が通っていない可能性があります。次のコマンドを実行してから再度 `brew --version` をお試しください（詳しくは「5. シェル環境（`PATH`・`ls` 表示）の設定」も参照してください）。
 
 ```bash
 eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -67,6 +67,12 @@ brew update
 | `seqkit` | `brew install seqkit` |
 | `python3` | `brew install python3` |
 
+`sratoolkit` を手動でインストールした場合は、初回実行時の設定エラーを防ぐため次の1行も実行しておいてください。
+
+```bash
+[ -f "$HOME/.ncbi/user-settings.mkfg" ] || vdb-config --restore-defaults >/dev/null 2>&1 || true
+```
+
 ---
 
 ## 4. Python ライブラリ（`numpy`, `HTSeq`）の手動インストール
@@ -76,48 +82,66 @@ brew update
 > **⚠️ Python ライブラリに関する重要な注意（PEP 668）**  
 > 現在の Homebrew の Python 環境では、システム管理領域への直接インストール（`pip install ...`）が安全のために制限されています。**`pip3 install --break-system-packages` は実行しないでください。** Homebrew が管理する Python 環境と競合するおそれがあります。
 
-代わりに、ホームディレクトリ直下に専用の仮想環境（`~/.gitc_venv`）を作成して安全に導入します。以下のコマンドを上から順に実行してください。
+代わりに、ホームディレクトリ直下に専用の仮想環境（`~/.gitc_venv`）を作成して安全に導入し、`htseq-count` コマンドのリンクを `~/bin` に配置します。以下のコマンドを上から順にコピー＆ペーストして実行してください。
+
+1. Homebrew 版の `python3` で専用仮想環境（`~/.gitc_venv`）を作成し、`numpy` と `HTSeq` をインストールします。
 
 ```bash
-# 1. Homebrew 版の python3 で専用仮想環境（~/.gitc_venv）を作成
 /opt/homebrew/bin/python3 -m venv "$HOME/.gitc_venv"
-
-# 2. 仮想環境内の pip を更新し、numpy と HTSeq をインストール
 "$HOME/.gitc_venv/bin/pip" install --upgrade pip
 "$HOME/.gitc_venv/bin/pip" install numpy HTSeq
+```
 
-# 3. htseq-count コマンドをターミナルから直接呼び出せるようにリンクを作成
+2. `htseq-count` コマンドをターミナルから直接呼び出せるように `~/bin` へリンクを作成します。
+
+```bash
 mkdir -p "$HOME/bin"
 ln -sfn "$HOME/.gitc_venv/bin/htseq-count" "$HOME/bin/htseq-count"
 ```
 
 ---
 
-## 5. PATH（コマンドへの道筋）の設定（`~/.zprofile`）
+## 5. シェル環境（`PATH`・`ls` 表示）の設定（`~/.zprofile`・`~/.zshrc`）
 
-新しいターミナルを開いたときにも `brew` や `htseq-count` が認識されるよう、設定ファイル `~/.zprofile` に PATH を設定します。
+新しいターミナルを開いたときにも `brew` や `~/bin` 内のコマンド（`htseq-count` および講義実習で作成するスクリプト）が認識され、かつ `ls` コマンドで色分け・種別表示が行われるよう、`~/.zprofile` と `~/.zshrc` を設定します。
 
-次のコマンドは、設定が `~/.zprofile` にまだ存在しない場合だけ安全に追記します。
+次のコマンドは、すでに設定済みの `PATH` やユーザー独自の `ls` 設定（エイリアス・関数・`CLICOLOR` 等）を上書きせず、未登録の項目だけを安全に追記します（macOS 標準の `zsh` でそのまま貼り付けて実行できるよう、コメント行を含まない形式にしています）。
 
 ```bash
-touch "$HOME/.zprofile"
+mkdir -p "$HOME/bin"
+touch "$HOME/.zprofile" "$HOME/.zshrc"
 
-# Homebrew (/opt/homebrew) の PATH を追記
 BREW_LINE='eval "$(/opt/homebrew/bin/brew shellenv)"'
-if ! grep -Fqx "$BREW_LINE" "$HOME/.zprofile"; then
-    printf '\n%s\n' "$BREW_LINE" >> "$HOME/.zprofile"
+if [ -x "/opt/homebrew/bin/brew" ] && ! grep -Fqx "$BREW_LINE" "$HOME/.zprofile"; then
+    printf '\n# Added by NIBB GITC setup script (Homebrew PATH)\n%s\n' "$BREW_LINE" >> "$HOME/.zprofile"
 fi
 
-# ~/bin（htseq-count リンク先）の PATH を末尾に追記
-BIN_LINE='export PATH="$PATH:$HOME/bin"'
-if ! grep -Fqx "$BIN_LINE" "$HOME/.zprofile"; then
-    printf '\n%s\n' "$BIN_LINE" >> "$HOME/.zprofile"
+if ! grep -Eq '^[[:space:]]*[^#]*(\$HOME|~)/bin' "$HOME/.zprofile" "$HOME/.zshrc" 2>/dev/null; then
+    cat << 'EOF' >> "$HOME/.zprofile"
+
+# Added by NIBB GITC setup script (User bin PATH)
+if [[ ":$PATH:" != *":$HOME/bin:"* ]]; then
+  export PATH="$PATH:$HOME/bin"
+fi
+EOF
+fi
+
+if ! grep -Eq '^[[:space:]]*[^#]*(alias[[:space:]]+ls=|ls[[:space:]]*\(\)|CLICOLOR=)' "$HOME/.zshrc" "$HOME/.zprofile" 2>/dev/null && \
+   ! grep -Fq "# Added by NIBB GITC setup script (ls color)" "$HOME/.zshrc" 2>/dev/null; then
+    cat << 'EOF' >> "$HOME/.zshrc"
+
+# Added by NIBB GITC setup script (ls color)
+if [[ "$(whence -w ls 2>/dev/null)" == "ls: command" ]] && [[ -z "${CLICOLOR:-}" ]]; then
+  alias ls='ls -GF'
+fi
+EOF
 fi
 
 source "$HOME/.zprofile"
+source "$HOME/.zshrc"
 ```
 
-`source ~/.zprofile` を実行した時点で、現在開いているターミナルに設定が反映されます。確実に反映させるため、一度ターミナルを完全に終了（`Command + Q`）して開き直すこともおすすめします。
+`source` コマンドを実行した時点で、現在開いているターミナルに設定が反映されます。確実に反映させるため、一度ターミナルを完全に終了（`Command + Q`）して開き直すこともおすすめします。
 
 ---
 
@@ -152,7 +176,7 @@ seqkit version
 fasterq-dump --version
 ```
 
-すべてのコマンドが `[OK]` となり、Python の確認とバージョン確認でエラーが出なければ、基本的な導入確認は完了です。
+すべてのコマンドが `[OK]` となり、Python の確認とバージョン確認でエラーが出なければ、導入確認は完了です。
 
 同じコマンドが複数の場所（Homebrew と Conda など）に存在する場合は、次のコマンドで候補を確認できます。表示された最初のパスが実際に優先して使われます。
 
@@ -166,7 +190,7 @@ type -a seqkit fasterq-dump python3
 
 ### `zsh: command not found: brew`（`brew` コマンドが見つからない）
 
-Homebrew のインストール自体は終わっているものの、PATH の設定が現在のターミナルに反映されていない状態です。「5. PATH（コマンドへの道筋）の設定」を実行し、ターミナルを `Command + Q` で終了してから開き直してください。
+Homebrew のインストール自体は終わっているものの、`PATH` の設定が現在のターミナルに反映されていない状態です。「5. シェル環境（`PATH`・`ls` 表示）の設定」を実行し、ターミナルを `Command + Q` で終了してから開き直してください。
 
 ### `Error: Cannot install under Rosetta 2 in ARM default prefix (/opt/homebrew)!`
 
@@ -205,9 +229,9 @@ vdb-config -i
 
 ---
 
-## 8. それでも解決しない場合（ChatGPT 等に相談する場合）
+## 8. それでも解決しない場合（生成AI等に相談する場合）
 
-上記を試しても解決しない場合は、ChatGPT 等に相談してください。相談するときは、**実行したコマンドと、エラーが表示された部分を省略せずに**伝えると原因を特定しやすくなります。
+上記を試しても解決しない場合は、生成AI（ChatGPT / Gemini / Claude 等）の活用もご検討ください。質問するときは、**実行したコマンドと、エラーが表示された部分を省略せずに**貼り付けると原因を特定しやすくなります。
 
 次の情報をまとめて提示してください。
 
@@ -217,7 +241,7 @@ vdb-config -i
 4. `sw_vers` の実行結果
 5. `command -v 対象コマンド` の実行結果（対象コマンドを置き換えて実行）
 
-ChatGPT に相談する場合は、次の文章をコピーして、末尾にコマンドやエラー内容を貼り付けてください。
+生成AIに相談する場合は、次の文章をコピーして、末尾にコマンドやエラー内容を貼り付けてください。
 
 ```text
 Apple Silicon 搭載 Mac（macOS Sequoia 15 以降）上に Homebrew を使ってバイオインフォマティクス解析ソフトウェアを導入しています。
@@ -253,6 +277,6 @@ Apple Silicon 搭載 Mac（macOS Sequoia 15 以降）上に Homebrew を使っ�
 
 ---
 
-* **[[macOS の環境構築（Step 1 & Step 2）へ戻る|setup_mac]]**
-* **[[Step 3：R および事前パッケージのセットアップへ進む|r_setup]]**
-* **[[トップページ（講義資料一覧）へ戻る|Home]]**
+- **[[macOS の環境構築（Step 1 & Step 2）へ戻る|setup_mac]]**
+- **[[Step 3：R および事前パッケージのセットアップへ進む|r_setup]]**
+- **[[トップページ（講義資料一覧）へ戻る|Home]]**
