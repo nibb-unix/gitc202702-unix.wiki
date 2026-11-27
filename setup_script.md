@@ -17,7 +17,7 @@
 
 ## 2. スクリプトを実行すると何が起きるのか？
 
-OS別のスクリプト（Windows用の `setup_win.sh` / macOS用の `setup_mac.sh`）を実行すると、あなたのPCのUNIX環境内で **以下の4つの処理** が自動で行われます。
+OS別のスクリプト（Windows用の `setup_unix_win.sh` / macOS用の `setup_unix_mac.sh`）を実行すると、あなたのPCのUNIX環境内で **以下の4つの処理** が自動で行われます。
 
 1. **動作環境の事前チェック**  
    誤った環境で実行してトラブルになるのを防ぐため、お使いの環境が本コースの対象環境（Windows は Ubuntu 24.04 LTS、Mac は Apple Silicon かつ macOS Sequoia 15 以降・Homebrew 導入済み）であることを最初に自動確認します。
@@ -42,8 +42,8 @@ OS別のスクリプト（Windows用の `setup_win.sh` / macOS用の `setup_mac.
   すでに普段の研究で Conda や Homebrew、独自の `~/bin` や `PATH` 設定、`ls` のエイリアス設定などをお使いの場合でも、既存のコマンド優先順位や設定を上書きせず、不足している項目だけを補完する安全設計になっています（Python ライブラリもシステムの Python 環境を壊さない方法で導入します）。
 - **プログラムの中身を確認できます：**  
   スクリプトは暗号化された実行ファイルではなく、中身を人間が読めるテキストファイルです。どのようなコマンドが書かれているかは、GitHubリポジトリ上で誰でも確認できます。
-  - [scripts/setup_win.sh の中身を見る](https://github.com/nibb-unix/gitc202702-unix/blob/main/scripts/setup_win.sh)
-  - [scripts/setup_mac.sh の中身を見る](https://github.com/nibb-unix/gitc202702-unix/blob/main/scripts/setup_mac.sh)
+  - [scripts/setup_unix_win.sh の中身を見る](https://github.com/nibb-unix/gitc202702-unix/blob/main/scripts/setup_unix_win.sh)
+  - [scripts/setup_unix_mac.sh の中身を見る](https://github.com/nibb-unix/gitc202702-unix/blob/main/scripts/setup_unix_mac.sh)
 
 ---
 
@@ -54,7 +54,7 @@ OS別のスクリプト（Windows用の `setup_win.sh` / macOS用の `setup_mac.
 ### ① スクリプトファイルをダウンロードする（`curl -O ...`）
 `curl`（カール）というコマンドを使い、GitHub上にある `.sh` ファイルを自分のホームディレクトリ（`~`）に保存します。
 
-### ② スクリプトを実行する（`bash setup_xxx.sh`）
+### ② スクリプトを実行する（`bash setup_unix_xxx.sh`）
 保存した `.sh` ファイルを、`bash`（バッシュ）というコマンド実行プログラムに渡してスタートさせます。
 
 - **Windows 11（Ubuntu）の場合：** 開始時に `[sudo] password for ユーザー名:` と表示され、パスワードの入力を求められます（Ubuntu 内にソフトをインストールする許可を与えるためです）。入力中は画面に文字や `*` が表示されませんが、そのまま入力して `Enter` キーを押してください。
@@ -92,7 +92,7 @@ OS別のスクリプト（Windows用の `setup_win.sh` / macOS用の `setup_mac.
   ソフトウェアの導入は完了です。メッセージの通り、**一度ターミナルのウィンドウを閉じて（macOS の場合は `Command + Q` で終了して）開き直す** ことで設定が完全に反映されます。
 - **赤い `[NG]` が表示された場合：**  
   通信の一時的な途切れなどが原因で、一部のソフトのダウンロードに失敗しています。
-  1. 一度ターミナルを閉じて開き直し、もう一度 `bash setup_win.sh`（macOS は `bash setup_mac.sh`）を実行してみてください（すでに入ったソフトはスキップされ、足りないものだけが再試行されます）。
+  1. 一度ターミナルを閉じて開き直し、もう一度 `bash setup_unix_win.sh`（macOS は `bash setup_unix_mac.sh`）を実行してみてください（すでに入ったソフトはスキップされ、足りないものだけが再試行されます）。
   2. それでも `[NG]` が解消しない場合は、以下の手動インストール手順ページを参照し、該当のソフトだけを個別にインストールしてください。
      - **[[Windows 11 手動インストール手順|setup_win_manual]]**
      - **[[macOS 手動インストール手順|setup_mac_manual]]**
