@@ -104,6 +104,6 @@ OS別のスクリプト（Windows用の `setup_unix_win.sh` / macOS用の `setup
 - **[[事前準備の総合案内|setup]]**
 - **[[Windows 11 の環境構築（Step 1 & Step 2）|setup_win]]**
 - **[[macOS の環境構築（Step 1 & Step 2）|setup_mac]]**
-- **[[Step 3：R および事前パッケージのセットアップ|r_setup]]**
-- **[[Step 4：サンプルデータの準備|dataset]]**
+- **[[Step 3：R および事前パッケージのセットアップ|setup_r]]**
+- **[[Step 4：サンプルデータの準備|setup_dataset]]**
 - **[[トップページ（講義資料一覧）へ戻る|Home]]**
