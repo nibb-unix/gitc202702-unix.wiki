@@ -8,8 +8,8 @@
 - [[事前準備の総合案内|setup]]
 - [[Step 1 & 2：Windows 11 環境構築|setup_win]]
 - [[Step 1 & 2：macOS 環境構築|setup_mac]]
-- [[Step 3：R のセットアップ|r_setup]]
-- [[Step 4：サンプルデータの準備|dataset]]
+- [[Step 3：R のセットアップ|setup_r]]
+- [[Step 4：サンプルデータの準備|setup_dataset]]
   - 参考：[[自動セットアップスクリプトとは？|setup_script]]
 
 ---
