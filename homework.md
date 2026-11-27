@@ -48,7 +48,7 @@ pwd
 - **[R入門（予習用）PDF](https://github.com/nibb-unix/gitc202702-unix/blob/main/documents/r_pre.pdf)**
 
 > **⚠️ まだ R をインストールしていない方へ**  
-> 先に **[[Step 3：R および事前パッケージのセットアップ|r_setup]]** の手順に従って、ご自身の PC に R 本体と必要なパッケージ（`coop`, `gplots`）をインストールしてください。
+> 先に **[[Step 3：R および事前パッケージのセットアップ|setup_r]]** の手順に従って、ご自身の PC に R 本体と必要なパッケージ（`coop`, `gplots`）をインストールしてください。
 
 ### 予習手順
 
