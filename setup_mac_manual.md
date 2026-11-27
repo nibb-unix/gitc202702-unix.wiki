@@ -278,5 +278,5 @@ Apple Silicon 搭載 Mac（macOS Sequoia 15 以降）上に Homebrew を使っ�
 ---
 
 - **[[macOS の環境構築（Step 1 & Step 2）へ戻る|setup_mac]]**
-- **[[Step 3：R および事前パッケージのセットアップへ進む|r_setup]]**
+- **[[Step 3：R および事前パッケージのセットアップへ進む|setup_r]]**
 - **[[トップページ（講義資料一覧）へ戻る|Home]]**
