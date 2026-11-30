@@ -56,7 +56,7 @@ bash setup_unix_win.sh
 
 ### このスクリプトで導入・設定される内容
 - **基本ツール・解析ソフトウェア（Ubuntu 公式 `apt` 経由）：**  
-  `curl`, `wget`, `unzip`, `bowtie2`, `samtools`, `cutadapt`, `fastqc`, `ncbi-blast+`, `python3`
+  `curl`, `wget`, `unzip`, `vim`, `bowtie2`, `samtools`, `cutadapt`, `fastqc`, `ncbi-blast+`, `python3`
 - **追加解析ツール（公式バイナリを `~/bin` 配下に配置）：**  
   `sratoolkit`（※ARM64 環境では `apt` 経由）, `seqkit`
 - **Python ライブラリ（Ubuntu 公式 `apt` パッケージ経由）：**  
