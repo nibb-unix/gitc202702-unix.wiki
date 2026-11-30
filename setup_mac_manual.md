@@ -67,6 +67,8 @@ brew update
 | `seqkit` | `brew install seqkit` |
 | `python3` | `brew install python3` |
 
+*(※ `curl`, `unzip`, `vim` は macOS 標準搭載のコマンドが使用されます。万が一これらが `[NG]` になった場合は、`brew install vim` などで個別に補完できます)*
+
 `sratoolkit` を手動でインストールした場合は、初回実行時の設定エラーを防ぐため次の1行も実行しておいてください。
 
 ```bash
@@ -150,7 +152,7 @@ source "$HOME/.zshrc"
 最後に、各コマンドが見つかるか確認します。
 
 ```bash
-for cmd in wget bowtie2 samtools cutadapt fastqc blastn fasterq-dump seqkit python3; do
+for cmd in curl wget unzip vim bowtie2 samtools cutadapt fastqc blastn fasterq-dump seqkit python3; do
     if command -v "$cmd" >/dev/null 2>&1; then
         printf '[OK] %-15s %s\n' "$cmd" "$(command -v "$cmd")"
     else
