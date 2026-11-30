@@ -40,6 +40,7 @@ sudo apt-get update
 | 不足しているソフトウェア | 実行するコマンド |
 | :--- | :--- |
 | `curl` / `wget` / `unzip` | `sudo apt-get install -y curl wget unzip` |
+| `vim` | `sudo apt-get install -y vim` |
 | `bowtie2` | `sudo apt-get install -y bowtie2` |
 | `samtools` | `sudo apt-get install -y samtools` |
 | `cutadapt` | `sudo apt-get install -y cutadapt` |
@@ -201,7 +202,7 @@ source "$HOME/.bashrc"
 最後に、各コマンドが見つかるか確認します。
 
 ```bash
-for cmd in curl wget unzip bowtie2 samtools cutadapt fastqc blastn fasterq-dump seqkit python3; do
+for cmd in curl wget unzip vim bowtie2 samtools cutadapt fastqc blastn fasterq-dump seqkit python3; do
     if command -v "$cmd" >/dev/null 2>&1; then
         printf '[OK] %-15s %s\n' "$cmd" "$(command -v "$cmd")"
     else
