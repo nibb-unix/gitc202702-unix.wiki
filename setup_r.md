@@ -20,7 +20,7 @@
 ### インストール手順（Windows 11 / macOS 共通）
 
 1. **R 公式サイト（CRAN）** にアクセスします。
-   - 👉 [The Comprehensive R Archive Network (CRAN)](https://cran.r-project.org/)
+   - [The Comprehensive R Archive Network (CRAN)](https://cran.r-project.org/)
 2. ページ上部の **「Download R for Windows」** または **「Download R for macOS」** をクリックします。
    - **Windows 11 の場合：**  
      「base」＞「Download R-4.x.x for Windows」の順にクリックし、インストーラ（`.exe`）をダウンロードします。
