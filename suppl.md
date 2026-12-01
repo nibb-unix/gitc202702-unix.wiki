@@ -55,9 +55,9 @@ INSD において、大規模な配列データと結びついた研究プロジ
 6. ランデータのアクセッション番号一覧が書かれたテキストファイル（ファイル名：**`SRR_Acc_List.txt`**）が PC のダウンロードフォルダに保存されます。
 
 ### 手順 4：リストを使った一括ダウンロードと FASTQ 変換
-7. ターミナルを開き、任意の作業ディレクトリ（例：`mkdir ~/sra_test && cd ~/sra_test`）を作成して移動したあと、先ほどダウンロードした **`SRR_Acc_List.txt`** をその作業ディレクトリへ移動（またはコピー）します。
-   * **macOS の場合：** `mv ~/Downloads/SRR_Acc_List.txt .`
+7. ターミナルを開き、任意の作業ディレクトリ（例：`mkdir ~/sra_test && cd ~/sra_test`）を作成して移動したあと、先ほどダウンロードした **`SRR_Acc_List.txt`** をその作業ディレクトリへコピー（または移動）します。
    * **Windows 11 (Ubuntu) の場合：** `cp /mnt/c/Users/＜Windowsユーザー名＞/Downloads/SRR_Acc_List.txt .`
+   * **macOS の場合：** `mv ~/Downloads/SRR_Acc_List.txt .`
 
 8. `--option-file` オプションを使ってリスト内のランデータを一度にダウンロードします。以下の例では、ダウンロードした SRA 形式のファイルを `sra` というディレクトリの下に格納します。
 
