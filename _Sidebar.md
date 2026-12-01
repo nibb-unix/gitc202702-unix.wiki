@@ -31,6 +31,6 @@
 ---
 
 ### 💡 補足・発展資料
-- [[補足（公的DBデータ取得）|suppl]]
-- [[Windows C/Dドライブ活用Tips|tips_win_drives]]
 - [[RCCS ジョブ管理システム|rccs_job]]
+- [[補足: 公的DBデータ取得|suppl]]
+- [[発展: Windows C/Dドライブ活用Tips|tips_win_drives]]
