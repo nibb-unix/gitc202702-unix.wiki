@@ -32,8 +32,8 @@ jsub [スクリプトファイル名]
 cd
 mkdir jsub_test
 cd jsub_test
-cp ~/gitc/data/5_ngs/ecoli.fastq .
-cp ~/gitc/data/5_ngs/ecoli_genome.fa .
+cp ~/gitc/data/5-1_ngs/ecoli.fastq .
+cp ~/gitc/data/5-1_ngs/ecoli_genome.fa .
 ```
 
 ### ② jsub 用スクリプトの作成
