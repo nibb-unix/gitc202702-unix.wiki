@@ -75,5 +75,4 @@ fasterq-dump -O fastq sra/*/*.sra
 
 ---
 
-* **[[演習問題（Exercise）一覧へ戻る|exercise]]**
-* **[[トップページ（講義資料一覧）へ戻る|Home]]**
+* **[[前の問題（実践演習2：RNA-Seq 集計2）へ戻る|case2]]** ｜ **[[演習問題（Exercise）一覧へ戻る|exercise]]** ｜ **[[トップページ（講義資料一覧）へ戻る|Home]]**
