@@ -1,36 +1,25 @@
-### 🏠 ホーム
-- [[トップページ（講義資料一覧）|Home]]
-- [[著作権・利用条件・免責事項|terms]]
+### メニュー
+* **[[トップページ|Home]]**
+* **[[著作権・利用条件|terms]]**
 
----
+### 1. 事前準備（聴講生向け）
+* **[[事前準備の総合案内|setup]]**
+  * [[Step 1-2: Windows 11|setup_win]]
+  * [[Step 1-2: macOS|setup_mac]]
+  * [[Step 3: R の準備|setup_r]]
+  * [[Step 4: サンプルデータ|setup_dataset]]
+* **[[Zoom 事前登録・参加方法|zoom]]**
 
-### 🛠️ 事前準備（Step 1〜4）
-- [[事前準備の総合案内|setup]]
-- [[Step 1 & 2：Windows 11 環境構築|setup_win]]
-- [[Step 1 & 2：macOS 環境構築|setup_mac]]
-- [[Step 3：R のセットアップ|setup_r]]
-- [[Step 4：サンプルデータの準備|setup_dataset]]
-  - 参考：[[自動セットアップスクリプトとは？|setup_script]]
+### 2. 日程・宿題・演習
+* **[[Program（日程）|program]]**
+* **[[宿題|homework]]**
+* **[[Exercise（演習問題）|exercise]]**
 
----
-
-### 📚 講義・演習関連
-- [[Zoom への参加方法|zoom]]
-- [[日程・タイムテーブル|program]]
-- [[宿題|homework]]
-- [[演習問題 (Exercise)|exercise]]
-
----
-
-### ❓ トラブルシューティング
-- [[よくある質問 (FAQ)|faq]]
-- [[Windows 11 手動インストール手順|setup_win_manual]]
-- [[macOS 手動インストール手順|setup_mac_manual]]
-- [[正誤表 (Errata)|errata]]
-
----
-
-### 💡 補足・発展資料
-- [[RCCS ジョブ管理システム|rccs_job]]
-- [[補足: 公的DBデータ取得|suppl]]
-- [[発展: Windows C/Dドライブ活用Tips|tips_win_drives]]
+### 3. サポート・補足資料
+* **[[RCCS ジョブ実行|rccs_job]]**
+* **[[公的DBデータ取得|suppl]]**
+* **[[よくある質問（FAQ）|faq]]**
+  * [[Win 手動導入手順|setup_win_manual]]
+  * [[Mac 手動導入手順|setup_mac_manual]]
+* **[[Errata（正誤表）|errata]]**
+* **[[Win C/Dドライブ活用|tips_win_drives]]**
