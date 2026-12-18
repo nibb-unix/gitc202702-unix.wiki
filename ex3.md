@@ -385,10 +385,10 @@ compute.null.cosine.gene <- function(dat, row) {
   tcosine(permutated)[1, -1]
 }
 
-dat <- read.delim(
+dat <- as.matrix(read.delim(
   "sato_et_al_2010_plos_pathog_exp-ratio_full.tsv",
   header=TRUE, row.names=1
-)
+))
 
 nullCosineMatrixForGene <- sapply(1:1000, function(x) compute.null.cosine.gene(dat, 1))
 obs                     <- tcosine(dat)[1, -1]
