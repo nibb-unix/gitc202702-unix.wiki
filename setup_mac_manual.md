@@ -114,11 +114,12 @@ mkdir -p "$HOME/bin"
 touch "$HOME/.zprofile" "$HOME/.zshrc"
 
 BREW_LINE='eval "$(/opt/homebrew/bin/brew shellenv)"'
-if [ -x "/opt/homebrew/bin/brew" ] && ! grep -Fqx "$BREW_LINE" "$HOME/.zprofile"; then
+if [ -x "/opt/homebrew/bin/brew" ] && ! grep -Eq '^[[:space:]]*eval[[:space:]]+"\$\(/opt/homebrew/bin/brew[[:space:]]+shellenv([[:space:]]+zsh)?\)"' "$HOME/.zprofile"; then
     printf '\n# Added by NIBB GITC setup script (Homebrew PATH)\n%s\n' "$BREW_LINE" >> "$HOME/.zprofile"
 fi
 
-if ! grep -Eq '^[[:space:]]*[^#]*(\$HOME|~)/bin' "$HOME/.zprofile" "$HOME/.zshrc" 2>/dev/null; then
+if ! grep -Fq "# Added by NIBB GITC setup script (User bin PATH)" "$HOME/.zprofile" "$HOME/.zshrc" 2>/dev/null && \
+   ! grep -Eq '^[[:space:]]*(export[[:space:]]+)?(PATH=|path\+=)[^#]*(\$HOME|~)/bin([:"'\''/)[:space:]]|$)' "$HOME/.zprofile" "$HOME/.zshrc" 2>/dev/null; then
     cat << 'EOF' >> "$HOME/.zprofile"
 
 # Added by NIBB GITC setup script (User bin PATH)
@@ -152,7 +153,7 @@ source "$HOME/.zshrc"
 最後に、各コマンドが見つかるか確認します。
 
 ```bash
-for cmd in curl wget unzip vim bowtie2 samtools cutadapt fastqc blastn fasterq-dump seqkit python3; do
+for cmd in curl wget unzip vim bowtie2 samtools cutadapt fastqc blastn fasterq-dump seqkit htseq-count python3; do
     if command -v "$cmd" >/dev/null 2>&1; then
         printf '[OK] %-15s %s\n' "$cmd" "$(command -v "$cmd")"
     else
@@ -171,11 +172,12 @@ else
 fi
 ```
 
-SeqKit と SRA Toolkit のバージョンも確認します。
+SeqKit・SRA Toolkit・HTSeq のバージョンも確認します。
 
 ```bash
 seqkit version
 fasterq-dump --version
+htseq-count --version
 ```
 
 すべてのコマンドが `[OK]` となり、Python の確認とバージョン確認でエラーが出なければ、導入確認は完了です。
@@ -183,7 +185,7 @@ fasterq-dump --version
 同じコマンドが複数の場所（Homebrew と Conda など）に存在する場合は、次のコマンドで候補を確認できます。表示された最初のパスが実際に優先して使われます。
 
 ```bash
-type -a seqkit fasterq-dump python3
+type -a seqkit fasterq-dump htseq-count python3
 ```
 
 ---
