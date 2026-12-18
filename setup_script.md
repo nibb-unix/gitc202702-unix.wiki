@@ -81,6 +81,7 @@ OS別のスクリプト（Windows用の `setup_unix_win.sh` / macOS用の `setup
   [OK] blastn (ncbi-blast+)  -->  blastn: 2.12.0+
   [OK] fasterq-dump (sratoolkit)  -->  fasterq-dump : 3.x.x
   [OK] seqkit  -->  seqkit v2.14.0
+  [OK] htseq-count (HTSeq)  -->  2.0.5
   [OK] python3 (/usr/bin/python3)  -->  Python 3.12.3
   [OK] Pythonライブラリ  -->  numpy 1.26.4, HTSeq 2.0.5
 ============================================================
