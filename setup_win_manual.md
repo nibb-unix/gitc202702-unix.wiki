@@ -202,7 +202,7 @@ source "$HOME/.bashrc"
 最後に、各コマンドが見つかるか確認します。
 
 ```bash
-for cmd in curl wget unzip vim bowtie2 samtools cutadapt fastqc blastn fasterq-dump seqkit python3; do
+for cmd in curl wget unzip vim bowtie2 samtools cutadapt fastqc blastn fasterq-dump seqkit htseq-count python3; do
     if command -v "$cmd" >/dev/null 2>&1; then
         printf '[OK] %-15s %s\n' "$cmd" "$(command -v "$cmd")"
     else
@@ -217,11 +217,12 @@ done
 /usr/bin/python3 -c "import numpy, HTSeq; print('numpy:', numpy.__version__); print('HTSeq:', HTSeq.__version__)"
 ```
 
-SeqKit と SRA Toolkit のバージョンも確認します。
+SeqKit・SRA Toolkit・HTSeq のバージョンも確認します。
 
 ```bash
 seqkit version
 fasterq-dump --version
+htseq-count --version
 ```
 
 すべてのコマンドが `[OK]` となり、Python の確認とバージョン確認でエラーが出なければ、導入確認は完了です。
@@ -229,7 +230,7 @@ fasterq-dump --version
 同じコマンドが複数の場所に存在する場合は、次のコマンドで候補を確認できます（表示された最初のパスが実際に優先して使われます）。
 
 ```bash
-type -a seqkit fasterq-dump python3
+type -a seqkit fasterq-dump htseq-count python3
 ```
 
 > **Python に関する注意**  
