@@ -11,10 +11,10 @@
 
 | ステップ | 作業内容 | 手順ページ | 所要時間目安 |
 | :--- | :--- | :--- | :--- |
-| **Step 1** | **UNIX環境の土台づくり**（Win: WSL2・Ubuntu 24.04 / Mac: Homebrew） | [Windows 11 の環境構築](https://github.com/nibb-unix/gitc202702-unix/wiki/setup_win)<br>[macOS の環境構築](https://github.com/nibb-unix/gitc202702-unix/wiki/setup_mac) | 15〜30分 |
-| **Step 2** | **UNIX 解析ソフトウェアの一括導入**（自動セットアップスクリプト `.sh` の実行） | [Windows 11 の環境構築](https://github.com/nibb-unix/gitc202702-unix/wiki/setup_win)<br>[macOS の環境構築](https://github.com/nibb-unix/gitc202702-unix/wiki/setup_mac)<br>（参考：[自動スクリプトとは？](https://github.com/nibb-unix/gitc202702-unix/wiki/setup_script)） | 10〜20分 |
-| **Step 3** | **統計解析ソフト R のセットアップ**（R 本体およびパッケージ `coop`, `gplots` の導入） | [R および事前パッケージのセットアップ](https://github.com/nibb-unix/gitc202702-unix/wiki/setup_r) | 10分 |
-| **Step 4** | **サンプルデータのダウンロードと配置**（演習データを `~/gitc/data` に展開） | [サンプルデータの準備](https://github.com/nibb-unix/gitc202702-unix/wiki/setup_dataset)<br>（※2027年1月28日頃公開予定） | 5〜10分 |
+| **Step 1** | **UNIX環境の土台づくり**（Win: WSL2・Ubuntu 24.04 / Mac: Homebrew） | [Windows 11 の環境構築](setup_win)<br>[macOS の環境構築](setup_mac) | 15〜30分 |
+| **Step 2** | **UNIX 解析ソフトウェアの一括導入**（自動セットアップスクリプト `.sh` の実行） | [Windows 11 の環境構築](setup_win)<br>[macOS の環境構築](setup_mac)<br>（参考：[自動スクリプトとは？](setup_script)） | 10〜20分 |
+| **Step 3** | **統計解析ソフト R のセットアップ**（R 本体およびパッケージ `coop`, `gplots` の導入） | [R および事前パッケージのセットアップ](setup_r) | 10分 |
+| **Step 4** | **サンプルデータのダウンロードと配置**（演習データを `~/gitc/data` に展開） | [サンプルデータの準備](setup_dataset)<br>（※2027年1月28日頃公開予定） | 5〜10分 |
 
 > **💡 途中でエラーが出た場合・うまく進まない場合**  
 > 個別の対処手順を用意しています。状況に応じて以下をご参照ください。
@@ -43,7 +43,7 @@
 ### macOS をお使いの方
 - **推奨・サポート環境:**
   - **CPU:** **Apple Silicon 搭載 Mac**（M1 / M2 / M3 / M4 / M5 チップ等）
-  - **OS:** **macOS Sequoia (15) 以降**（Sequoia 15 / Tahoe 26 / Golden Gate 27）
+  - **OS:** **macOS Sequoia (15) 以降**（Sequoia 15 / Tahoe 26 等）
 
 > **⚠️ 古い macOS や Intel Mac をお使いの方へ**  
 > パッケージ管理ツール（Homebrew）の公式仕様変更により、**macOS Sonoma (14) 以前** および **Intel プロセッサ搭載 Mac** はサポート対象外となります（新規インストール不可、またはソースからの長時間ビルドが必要となり正常に完了しません）。
