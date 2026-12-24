@@ -12,7 +12,7 @@
 
 ### 2. 日程・宿題・演習
 * **[[Program（日程）|program]]**
-* **[[宿題|homework]]**
+* **[[Homework（宿題）|homework]]**
 * **[[Exercise（演習問題）|exercise]]**
 
 ### 3. サポート・補足資料
